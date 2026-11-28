@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="A free, beginner-friendly learning website for Software Modeling and UML with theory, examples, diagrams, quizzes, and a playground.">
+  <title>UML Academy — Software Modeling, Made Clear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" tabindex="0" aria-label="Sidebar navigation and learning progress">
+      <a class="brand" href="#home" aria-label="UML Academy home" data-home>
+        <span class="brand-mark">U</span>
+        <span><strong>UML Academy</strong><small>SOFTWARE MODELING</small></span>
+      </a>
+      <nav class="side-nav home-nav" aria-label="Main navigation">
+        <button class="nav-link home-link" id="homeNav" data-page="home" aria-label="Go to home page">
+          <span class="nav-icon" aria-hidden="true">⌂</span><span>Home / Overview</span>
+        </button>
+      </nav>
+      <div class="sidebar-label">LEARNING PATH</div>
+      <nav class="side-nav" id="moduleNav" aria-label="Learning modules"></nav>
+      <div class="sidebar-label tools-label">TOOLS & RESOURCES</div>
+      <nav class="side-nav">
+        <button class="nav-link" data-page="playground"><span class="nav-icon">⌘</span> UML Playground</button>
+        <button class="nav-link" data-page="glossary"><span class="nav-icon">Aa</span> Glossary</button>
+        <button class="nav-link" data-page="about"><span class="nav-icon">ⓘ</span> About this course</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="progress-mini">
+          <div class="progress-mini-head"><span>Your progress</span><strong id="sideProgressText">0%</strong></div>
+          <div class="progress-track"><span id="sideProgressBar"></span></div>
+          <small id="sideProgressCount">0 of 6 modules completed</small>
+        </div>
+        <div class="sidebar-credit">Created by <strong>Md. Imran Hosen</strong><br><span>ICT · MBSTU · Bangladesh</span></div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb" id="breadcrumb">
+          <button class="breadcrumb-home" data-page="home" aria-label="Return to home">⌂ Home</button><b>/</b><strong>Overview</strong>
+        </div>
+        <div class="top-actions">
+          <label class="search-box" for="globalSearch"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search topics..." autocomplete="off"><kbd>/</kbd></label>
+          <button class="icon-button" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">☼</button>
+        </div>
+        <div class="search-results" id="searchResults" hidden></div>
+      </header>
+      <main id="app" tabindex="-1"></main>
+      <footer class="site-footer"><span>UML Academy · Created by Md. Imran Hosen</span><span>Learn the model. Understand the system.</span><a href="#about" data-about>Course & author information</a></footer>
+    </div>
+  </div>
+  <div class="mobile-backdrop" id="mobileBackdrop"></div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+  <script src="data.js"></script>
+  <script src="profile.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
