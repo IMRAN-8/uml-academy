@@ -4,6 +4,8 @@ A dark-themed, beginner-friendly learning website based on the supplied **Softwa
 
 The website is a static site. It uses HTML, CSS, vanilla JavaScript, and Mermaid.js for diagrams. It does not need a backend, database, build tool, or npm installation.
 
+## Live Link : [UML Academy](https://imran-8.github.io/uml-academy/)
+
 ## Features
 
 - Six learning modules: Use Case, Package, Class, Sequence, State, and Activity Diagrams
@@ -89,3 +91,12 @@ The website contains concise explanations and additional teaching examples inten
 ### Sidebar navigation
 
 The left navigation panel has its own vertical scrollbar. On shorter screens, move the pointer over the sidebar and use the mouse wheel, or focus the sidebar and use the keyboard arrow/Page Up/Page Down keys. The main page scrolls independently.
+
+## 👨‍💻 Creator & Developer
+- Imran Hosen
+- Portfolio: imran-8.github.io
+- GitHub: [@imran-8](https://github.com/IMRAN-8)
+- Email: imranhosen3315@gmail.com
+
+## 📄 License
+This project is licensed under the MIT License.
