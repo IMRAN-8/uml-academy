@@ -19,80 +19,135 @@ The website is a static site. It uses HTML, CSS, vanilla JavaScript, and Mermaid
 - UML Playground with editable Mermaid diagram examples
 - Glossary, responsive layout, and dark/light theme toggle
 
-## Run it locally
+## Software Design – Answers
 
-### Option 1 — VS Code Live Server
+## Q1. Define software design. State its two basic design activities. (2)
 
-1. Extract the ZIP file.
-2. Open the `uml-academy` folder in VS Code.
-3. Install the **Live Server** extension if it is not already installed.
-4. Right-click `index.html` and select **Open with Live Server**.
-5. Open the local address shown by VS Code.
+Software design is the process of planning the structure and components of a software system before implementation.
 
-### Option 2 — Python
+The two basic design activities are:
+1. Architectural design.
+2. Detailed design.
 
-Open a terminal inside this folder and run:
+## Q2. Differentiate between architectural design and detailed design. (4)
 
-```bash
-python -m http.server 8000
-```
+| Architectural Design | Detailed Design |
+|---|---|
+| Defines the overall structure of the system. | Defines the internal details of each component. |
+| Identifies major modules and their relationships. | Describes algorithms, methods, and data structures. |
+| Focuses on the big picture. | Focuses on implementation details. |
 
-Then open <http://localhost:8000> in your browser.
+**Example:** In an online shopping system, architectural design identifies the user, payment, and product modules. Detailed design describes how the payment module processes a transaction.
 
-You can also try `py -m http.server 8000` on Windows if `python` is not recognized.
+## Q3. Define coupling and cohesion. (2)
 
-> Mermaid.js and Google Fonts are loaded from CDNs. An internet connection is needed for the diagrams and web fonts. The rest of the site is static.
+- **Coupling:** The degree of dependency between different software modules.
+- **Cohesion:** The degree to which the elements within a module are related to each other.
 
-## Publish using GitHub Pages
+## Q4. Explain why low coupling and high cohesion are important. (3)
 
-1. Sign in to GitHub and create a new public repository, for example `uml-academy`.
-2. Upload **all files inside this folder** to the repository root. The `index.html` file must be at the repository root, not inside another nested folder.
-3. Open the repository's **Settings** tab.
-4. Select **Pages** from the left menu.
-5. Under **Build and deployment**, choose **Deploy from a branch**.
-6. Select branch `main` and folder `/ (root)`, then click **Save**.
-7. Wait for GitHub Pages to publish the site. The Pages settings screen will show the public URL.
+Low coupling means modules have fewer dependencies on each other. Therefore, changing one module has less effect on other modules.
 
-If you update the code later, commit and push the updated files. GitHub Pages will publish the changes.
+High cohesion means a module focuses on a single related responsibility. This makes the module easier to understand, test, and maintain.
 
-## Project structure
+Together, they improve software quality and maintainability.
 
-```text
-uml-academy/
-├── index.html   # Website layout and script/style links
-├── styles.css   # Dark theme, responsive layout, and component styles
-├── data.js      # Course modules, lesson content, diagrams, quizzes, glossary
-├── profile.js   # Creator name, university, and editable social profile URLs
-├── app.js       # Navigation, search, quizzes, progress, playground, Mermaid rendering
-├── README.md    # This guide
-└── .nojekyll    # Tells GitHub Pages not to run Jekyll processing
-```
+## Q5. Suggest how to divide a module responsible for login, payment, and report generation. (2)
 
-## How to edit the content
+I would divide it into three separate modules:
 
-- To change lesson text, examples, diagrams, quizzes, or glossary entries, edit `data.js`.
-- To change the creator details or add real Portfolio, LinkedIn, and GitHub links, edit `profile.js`. Use full `https://` URLs. Leave a URL empty to show an editable placeholder instead of a broken link.
-- To change layout or colors, edit `styles.css`.
-- To change navigation or interactive behavior, edit `app.js`.
-- To change the page title or metadata, edit `index.html`.
+1. **Login Module:** Handles user authentication.
+2. **Payment Module:** Processes payments and transactions.
+3. **Report Module:** Generates and displays reports.
 
-Diagram code in `data.js` uses Mermaid syntax. The Playground also accepts Mermaid syntax. Mermaid documentation: <https://mermaid.js.org/intro/>
+This improves modularity because each module has a separate responsibility.
 
-## Source and learning note
+## Q6. Define CBO and WMC metrics. (2)
 
-The module order and core terminology follow the user-provided 48-page lecture presentation **Software Modeling – UML**. The presentation cites Lethbridge and Laganière, *Object-Oriented Software Engineering: Practical Software Development using UML and Java* (2005), among its source materials.
+- **CBO (Coupling Between Objects):** Measures how many other classes a class is connected to or depends on.
+- **WMC (Weighted Methods per Class):** Measures the total complexity of a class by adding the complexity of its methods.
 
-The website contains concise explanations and additional teaching examples intended to help visitors learn independently. It is an educational companion, not a replacement for the lecture slides or textbook. Check your course requirements and obtain permission before publicly redistributing the original lecture PDF or any copyrighted source diagrams.
+## Q7. Explain how software design metrics evaluate quality and complexity. (4)
 
-## Limitations
+Software design metrics help measure the quality and complexity of a software system.
 
-- Progress is stored locally in the current browser. It is not synchronized between devices.
-- The Playground is a Mermaid editor, not a complete drag-and-drop UML modeling application.
-- A network connection is required for Mermaid.js and Google Fonts from their CDNs.
+- **CBO:** Measures dependencies between classes. Lower CBO generally indicates better modularity.
+- **WMC:** Measures the complexity of a class. Higher WMC may indicate that a class is difficult to maintain.
+- **LCOM:** Measures how closely the methods of a class use common attributes. Lower LCOM generally indicates better cohesion.
 
-### Sidebar navigation
+These metrics help developers identify design problems and improve maintainability.
 
-The left navigation panel has its own vertical scrollbar. On shorter screens, move the pointer over the sidebar and use the mouse wheel, or focus the sidebar and use the keyboard arrow/Page Up/Page Down keys. The main page scrolls independently.
+## Q8. Define software architecture and name four common architectural styles. (3)
+
+Software architecture describes the overall structure of a software system, including its components and their relationships.
+
+Four common architectural styles are:
+
+1. Layered Architecture.
+2. Client-Server Architecture.
+3. Model-View-Controller (MVC).
+4. Pipes and Filters Architecture.
+
+## Q9. Explain the roles of Model, View, and Controller in MVC. (4)
+
+MVC stands for Model-View-Controller.
+
+- **Model:** Manages application data and business logic.
+- **View:** Displays information to the user.
+- **Controller:** Receives user input and coordinates actions between the Model and View.
+
+For example, in a student management application, the Model stores student information, the View displays it, and the Controller handles user requests.
+
+## Q10. Name the three main categories of GoF design patterns and give one example of each. (3)
+
+The three categories are:
+
+1. **Creational Patterns:** Singleton.
+2. **Structural Patterns:** Decorator.
+3. **Behavioral Patterns:** Observer.
+
+## Q11. Explain the intent and benefits of Singleton and Observer patterns. (5)
+
+**Singleton Pattern**
+
+**Intent:** Ensures that a class has only one instance and provides a global access point to it.
+
+**Benefits:**
+- Controls the creation of objects.
+- Provides one shared instance throughout the application.
+
+**Observer Pattern**
+
+**Intent:** Creates a one-to-many relationship between objects. When one object changes, its dependent objects are automatically notified.
+
+**Benefits:**
+- Keeps related objects updated.
+- Reduces direct dependency between objects.
+
+## Q12. Identify a suitable design pattern for an online notification system and explain how it works. (6)
+
+The **Observer Design Pattern** is suitable for an online notification system.
+
+**How it works:**
+
+1. The announcement system acts as the Subject.
+2. Users act as Observers.
+3. Users subscribe to receive notifications.
+4. When a new announcement is published, the Subject notifies all subscribed users.
+5. Each user receives the updated announcement.
+
+**Example:** When a university publishes a new notice, all subscribed students automatically receive a notification.
+
+**Benefits:**
+- Automatically notifies multiple users.
+- Reduces dependency between the announcement system and users.
+- New users can subscribe without changing the main system.
+
+Question souce : [IT-24002](https://github.com/khanmila95-alt/Assignment-for-software-Engineering-Make-question-on-155-slide-)
+
+
+
+
 
 ## 👨‍💻 Creator & Developer
 - Imran Hosen
