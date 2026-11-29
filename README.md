@@ -151,7 +151,7 @@ Question souce : [IT-24002](https://github.com/khanmila95-alt/Assignment-for-sof
 
 ## 👨‍💻 Creator & Developer
 - Imran Hosen
-- Portfolio: imran-8.github.io
+- Portfolio: [https://imran-8.github.io](https://imran-8.github.io/)
 - GitHub: [@imran-8](https://github.com/IMRAN-8)
 - Email: imranhosen3315@gmail.com
 
